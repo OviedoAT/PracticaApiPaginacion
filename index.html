@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMaster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top-bar">
+        <h1><strong>ShopMaster</strong></h1>
+        <input type="text" id="inputBuscar" placeholder="Buscar producto..." />
+        <button id="btnBuscar">Buscar</button>
+        <button id="btnNuevo">Nuevo Producto</button>
+    </header>
+
+    <section id="formNuevoProducto" style="display:none;">
+        <h3>Nuevo Producto</h3>
+
+        <input type="text" id="nuevoTitulo" placeholder="Título" />
+        <input type="number" id="nuevoPrecio" placeholder="Precio" />
+        <input type="text" id="nuevaCategoria" placeholder="Categoría" />
+
+        <button id="btnGuardarProducto">Guardar</button>
+        <button onclick="cerrarFormulario()">Cancelar</button>
+    </section>
+
+    <section class="filters">
+        <select id="selectCategoria">
+            <option value="">Todas las categorías</option>
+        </select>
+
+        <select id="selectOrden">
+            <option value="">Ordenar por</option>
+            <option value="title-asc">Título A-Z</option>
+            <option value="title-desc">Título Z-A</option>
+            <option value="price-asc">Más Económico</option>
+            <option value="price-desc">Más Caro</option>
+        </select>
+    </section>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Foto</th>
+                    <th>Título</th>
+                    <th>Precio</th>
+                    <th>Categoría</th>
+                    <th>Movimientos</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos"></tbody>
+        </table>
+    </main>
+
+    <footer class="pagination">
+        <button id="btnAnterior">Anterior</button>
+        <span id="infoPagina"></span>
+        <button id="btnSiguiente">Siguiente</button>
+    </footer>
+
+    <script src="ApiDummy.js"></script>
+</body>
+
+</html>
